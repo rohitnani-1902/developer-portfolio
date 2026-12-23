@@ -80,3 +80,10 @@ Next milestones: independently labeled retrieval evaluation, PDF ingestion, sema
 Provider references: [OpenAI structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) · [Vercel OpenAI-compatible API](https://vercel.com/docs/ai-gateway/sdks-and-apis/openai-chat-completions).
 
 Research source coverage lists every uploaded source, matched question terms, selected citations and a representative excerpt. It distinguishes no lexical match from exclusion by the six-passage limit. Duplicate filenames retain separate source IDs. This view does not automatically detect contradictions or prove coverage; inspect dates, numbers and assumptions in the original excerpts. Coverage also accompanies Markdown exports.
+
+
+### Diverse evidence retrieval
+
+Research Desk now offers two explicit ranking modes. **BM25** preserves the existing relevance-first baseline; **Diverse** applies deterministic maximal marginal relevance (MMR) to BM25 candidates, penalizing lexical token overlap and repeated sources. The first passage is the highest-relevance candidate; subsequent selections use 0.75 normalized BM25 relevance, 0.25 maximum token Jaccard redundancy, and a bounded repeated-source penalty. No non-matching evidence is introduced. The API accepts `retrieval_strategy: "diverse"` for research requests, and the result trace records the selected strategy. BM25 scores and selection scores are separate diagnostics, not probabilities.
+
+Regression tests cover near-duplicate suppression, deterministic tie ordering, source diversity, no-evidence behavior, invalid strategies, and immutable source candidates. These fixtures demonstrate behavior, not a general improvement across unseen queries. Diversification is lexical (not semantic embeddings), and external evaluation and live model verification remain future work.
