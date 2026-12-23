@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from atlas_backend.core import InputError, documents, generate, passages, retrieve, run, triage
+from atlas_backend.core import InputError, documents, generate, passages, retrieve, run, triage, diversify
 
 class AtlasTests(unittest.TestCase):
     def setUp(self):
@@ -60,6 +60,34 @@ class AtlasTests(unittest.TestCase):
             documents([{'name': 'source', 'text': 'x'}] * 13)
         with self.assertRaises(InputError):
             passages(documents([{'name': str(i), 'text': '\n'.join('x' for _ in range(1000))} for i in range(4)]))
+
+    def test_diversification_promotes_distinct_evidence(self):
+        ranked = [
+            {'id': 'a1', 'document_id': '1', 'score': 9, 'text': 'launch latency target 300 ms'},
+            {'id': 'a2', 'document_id': '1', 'score': 9, 'text': 'launch latency target 300 ms'},
+            {'id': 'a3', 'document_id': '1', 'score': 8, 'text': 'launch latency target 300 ms'},
+            {'id': 'b1', 'document_id': '2', 'score': 7, 'text': 'launch support coverage weekend'},
+        ]
+        result = diversify(ranked, limit=2)
+        self.assertEqual([p['id'] for p in result], ['a1', 'b1'])
+        self.assertNotIn('selection_score', ranked[0])
+        self.assertEqual(result, diversify(ranked, limit=2))
+        self.assertEqual(diversify([], limit=2), [])
+        self.assertEqual(diversify(ranked, limit=0), [])
+
+    def test_diverse_retrieval_is_grounded_and_traceable(self):
+        docs = [{'name': 'a', 'text': '\\n'.join(['Launch latency objective 300 milliseconds.'] * 70)},
+                {'name': 'b', 'text': 'Launch support staffing and rollback procedure.'}]
+        base = run({'mode': 'research', 'question': 'launch latency support', 'documents': docs})
+        diverse = run({'mode': 'research', 'question': 'launch latency support', 'documents': docs, 'retrieval_strategy': 'diverse'})
+        self.assertEqual(base['trace']['retrieval_strategy'], 'bm25')
+        self.assertEqual(diverse['trace']['retrieval_strategy'], 'diverse')
+        self.assertGreaterEqual(len({p['document_id'] for p in diverse['evidence']}), len({p['document_id'] for p in base['evidence']}))
+        self.assertTrue(all(p['matched'] for p in diverse['evidence']))
+        self.assertTrue(all('selection_score' in p for p in diverse['evidence']))
+        self.assertEqual(run({'mode': 'research', 'question': 'notfoundzzz', 'documents': docs, 'retrieval_strategy': 'diverse'})['evidence'], [])
+        with self.assertRaises(InputError):
+            run({'mode': 'research', 'question': 'launch', 'documents': docs, 'retrieval_strategy': 'unknown'})
 
     def test_invalid_input(self):
         for payload in (None, {}, {'mode': 'other'}, {'mode': 'research', 'question': '', 'documents': []}, {'mode': 'code', 'question': 'review', 'documents': [{'name': 'a', 'text': ''}]}):
