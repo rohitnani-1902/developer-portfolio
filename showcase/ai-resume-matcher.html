@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Matchwise — Resume Match Studio</title>
+  <style>
+    :root{--ink:#e9efff;--muted:#9ba9c4;--line:rgba(181,201,255,.14);--panel:#0d1729;--panel2:#101d33;--blue:#7ca7ff;--green:#48d597;--amber:#f6c566;--red:#ff7d98}
+    *{box-sizing:border-box} body{margin:0;min-width:320px;background:#07111f;color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,textarea{font:inherit} button{cursor:pointer} .shell{max-width:1200px;margin:auto;padding:30px 22px 60px}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:45px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em;font-size:19px}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#80b4ff,#896fff);box-shadow:0 10px 30px #5084ff40;color:#07111f}.badge{color:#b9ccff;border:1px solid #5a82cf66;background:#182949;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:28px;align-items:end;margin-bottom:34px}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8dacff;font-weight:800}.hero h1{font-size:clamp(38px,6vw,66px);letter-spacing:-.065em;line-height:.98;margin:13px 0 17px;max-width:700px}.hero p{font-size:17px;color:var(--muted);max-width:650px;margin:0}.trust{background:linear-gradient(160deg,#112447,#0d1930);border:1px solid var(--line);border-radius:20px;padding:20px}.trust b{display:block;margin-bottom:6px}.trust span{color:var(--muted);font-size:13px}
+    .editor{display:grid;grid-template-columns:1fr 1fr;gap:16px}.input-card,.result-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:19px;overflow:hidden}.card-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0;gap:10px}.card-top h2{font-size:15px;margin:0;letter-spacing:-.015em}.card-top small{color:var(--muted)}textarea{width:100%;display:block;resize:vertical;min-height:285px;border:0;outline:0;background:transparent;color:var(--ink);padding:16px 18px 18px;line-height:1.6}.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 38px}.primary{border:0;border-radius:12px;padding:12px 18px;color:#061124;background:linear-gradient(135deg,#82b2ff,#7b82ff);font-weight:800;box-shadow:0 10px 24px #4c71ff42}.secondary{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#111f37;color:var(--ink);font-weight:650}.helper{color:var(--muted);font-size:13px;margin-left:auto}.results{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}.score-card{padding:24px;min-height:340px;position:relative}.score-label{color:var(--muted);font-size:13px}.score{font-size:73px;letter-spacing:-.08em;line-height:1;margin:23px 0 8px;font-weight:850}.score span{font-size:24px;color:var(--muted);letter-spacing:-.02em}.verdict{font-weight:800;font-size:17px;margin-bottom:17px}.meter{height:10px;background:#1b2a45;border-radius:99px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7594,#f6c566,#48d597);border-radius:inherit;transition:width .6s cubic-bezier(.2,.8,.2,1)}.score-card p{color:var(--muted);font-size:13px;margin:15px 0 0}
+    .details{padding:20px}.details h3{font-size:14px;margin:0 0 12px}.cluster{margin-bottom:21px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700}.match{color:#94f0c1;background:#0b2b29;border-color:#2b8264}.missing{color:#ffabbc;background:#321a2a;border-color:#91425a}.neutral{color:#b9ccff;background:#172641;border-color:#415f99}.empty{font-size:13px;color:var(--muted);margin:0}.steps{margin:0;padding-left:19px;color:var(--muted);font-size:13px}.steps li+li{margin-top:6px}
+    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:34px}.how article{border:1px solid var(--line);border-radius:16px;padding:18px;background:#0a1527}.number{color:#8dacff;font-size:12px;font-weight:800;letter-spacing:.1em}.how h3{margin:7px 0 6px;font-size:15px}.how p{color:var(--muted);font-size:13px;margin:0}.notice{margin-top:27px;border-left:3px solid #f6c566;background:#201c20;padding:12px 15px;color:#d4c6ad;font-size:13px;border-radius:0 10px 10px 0}.footer{display:flex;justify-content:space-between;gap:16px;color:#72809c;font-size:12px;margin-top:44px}
+    @media(max-width:780px){.shell{padding:22px 15px 44px}.hero,.editor,.results{grid-template-columns:1fr}.hero{gap:18px;margin-bottom:26px}.trust{padding:16px}.helper{margin-left:0}.how{grid-template-columns:1fr}.footer{display:block}.footer span{display:block;margin-top:6px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav><div class="brand"><div class="mark">⌁</div> Matchwise</div><span class="badge">LOCAL • PRIVATE BY DESIGN</span></nav>
+    <section class="hero">
+      <div><div class="eyebrow">Resume match studio</div><h1>Make every application more intentional.</h1><p>Compare a resume with a role description, uncover skill overlap, and get a focused plan for closing the gaps.</p></div>
+      <aside class="trust"><b>Your text stays in your browser.</b><span>This demo runs entirely on-device. It uses transparent keyword and signal matching—no files are uploaded and no profile is stored.</span></aside>
+    </section>
+    <section class="editor" aria-label="Resume inputs">
+      <article class="input-card"><div class="card-top"><h2>01 — Your resume</h2><small>Paste plain text</small></div><textarea id="resume" aria-label="Resume text" placeholder="Paste your resume, skills, education, projects, and achievements…"></textarea></article>
+      <article class="input-card"><div class="card-top"><h2>02 — Target role</h2><small>Paste the job description</small></div><textarea id="job" aria-label="Job description text" placeholder="Paste the job post, requirements, or responsibilities…"></textarea></article>
+    </section>
+    <div class="actions"><button class="primary" id="analyze">Analyze match →</button><button class="secondary" id="demo">Load sample</button><button class="secondary" id="clear">Clear</button><span class="helper">Built for quick, explainable preparation</span></div>
+    <section class="results" aria-live="polite">
+      <article class="result-card score-card"><div class="score-label">ROLE ALIGNMENT</div><div class="score" id="score">—<span>/100</span></div><div class="verdict" id="verdict">Add both texts to generate an assessment.</div><div class="meter"><i id="meter"></i></div><p id="summary">We weigh skill coverage, role-language overlap, and evidence such as projects or experience. The score is a guide—not a hiring prediction.</p></article>
+      <article class="result-card details">
+        <div class="cluster"><h3>Strong alignment</h3><div class="chips" id="matches"><p class="empty">Your matched skills will appear here.</p></div></div>
+        <div class="cluster"><h3>Worth addressing</h3><div class="chips" id="missing"><p class="empty">Missing or under-emphasized skills will appear here.</p></div></div>
+        <div class="cluster"><h3>Suggested next moves</h3><ol class="steps" id="steps"><li>Include a resume and job description to receive tailored suggestions.</li></ol></div>
+      </article>
+    </section>
+    <section class="how"><article><div class="number">01 / EXTRACT</div><h3>Recognize capability signals</h3><p>Looks for common tools, languages, frameworks, and delivery terms across both texts.</p></article><article><div class="number">02 / COMPARE</div><h3>Show the meaningful gaps</h3><p>Highlights job skills that may need a project example, clearer wording, or a learning plan.</p></article><article><div class="number">03 / IMPROVE</div><h3>Act on the feedback</h3><p>Use the guidance to tailor your summary, strengthen bullet points, and prepare interview stories.</p></article></section>
+    <div class="notice"><b>Fair-use reminder:</b> Review every recommendation yourself. Do not add skills or experience you cannot genuinely demonstrate; this tool supports honest tailoring.</div>
+    <footer class="footer"><span>Matchwise • an open-source portfolio project</span><span>Made for thoughtful job preparation</span></footer>
+  </main>
+<script>
+const skills = ["JavaScript","TypeScript","Python","Java","C++","C#","SQL","React","Next.js","Node.js","Express","Spring Boot","Spring","Django","Flask","FastAPI","MongoDB","PostgreSQL","MySQL","Redis","AWS","Azure","GCP","Docker","Kubernetes","Git","GitHub Actions","CI/CD","REST API","GraphQL","Microservices","Linux","HTML","CSS","Tailwind","Figma","Agile","Scrum","Jira","Machine Learning","Deep Learning","NLP","LLM","RAG","LangChain","TensorFlow","PyTorch","Pandas","NumPy","Power BI","Tableau","Excel","Cybersecurity","Testing","Jest","Selenium","Data Structures","Algorithms","System Design","Communication","Leadership"];
+const stop = new Set("the and for with that this from have will your are our you who their into about role team years year work working build builds using use used ability skills skill experience required preferred strong knowledge provide development developer software engineer engineering position candidate responsibilities collaborate collaboration business technical solutions solution applications application".split(" "));
+const $ = id => document.getElementById(id);
+function norm(t){return t.toLowerCase().replace(/[–—]/g,"-").replace(/\\s+/g," ").trim()}
+function has(text, skill){const s=norm(skill); return norm(text).includes(s)}
+function keywordSet(text){return [...new Set(norm(text).match(/[a-z][a-z+#.-]{2,}/g)||[])].filter(w=>!stop.has(w))}
+function renderChips(id, arr, kind, empty){const root=$(id);root.innerHTML="";if(!arr.length){root.innerHTML='<p class="empty">'+empty+'</p>';return}arr.forEach(x=>{const e=document.createElement("span");e.className="chip "+kind;e.textContent=x;root.appendChild(e)})}
+function analyze(){
+  const resume=$("resume").value.trim(), job=$("job").value.trim();
+  if(!resume || !job){$("verdict").textContent="Paste both texts to create an assessment.";return}
+  const wanted=skills.filter(s=>has(job,s)), owned=skills.filter(s=>has(resume,s));
+  const matched=wanted.filter(s=>owned.includes(s)), missing=wanted.filter(s=>!owned.includes(s));
+  const rWords=keywordSet(resume), jWords=keywordSet(job);
+  const overlap=jWords.filter(w=>rWords.includes(w));
+  const coverage=wanted.length ? matched.length/wanted.length : Math.min(overlap.length/15,.8);
+  const language=Math.min(overlap.length/24,1);
+  const evidence=/project|intern|developed|built|deployed|implemented|led|achiev|certif/i.test(resume)?1:.45;
+  const score=Math.round(Math.min(100,(coverage*.57+language*.27+evidence*.16)*100));
+  $("score").innerHTML=score+'<span>/100</span>'; $("meter").style.width=score+"%";
+  const label=score>=78?"Strong foundation for this role":score>=55?"Promising match with clear next steps":"Early match — prioritize the core requirements";
+  $("verdict").textContent=label;
+  $("summary").textContent=wanted.length ? matched.length+" of "+wanted.length+" recognized role skills appear in your resume. "+overlap.length+" role terms overlap across the two texts." : overlap.length+" meaningful role terms overlap. Add specific technical skills in the job description for a sharper assessment.";
+  renderChips("matches",matched,"match","No named skills were matched yet.");
+  renderChips("missing",missing,"missing","No clear gaps were found in the recognized skill set.");
+  const moves=[];
+  if(missing.length) moves.push("Address the highest-priority gap: "+missing.slice(0,3).join(", ")+". Add it only if you can support it with real learning or experience.");
+  if(matched.length) moves.push("Move "+matched.slice(0,3).join(", ")+" closer to the top of your skills or project bullets, with concrete outcomes.");
+  if(!/\\d/.test(resume)) moves.push("Quantify at least one project or achievement (users, latency, accuracy, time saved, or scale).");
+  moves.push("Prepare one STAR story that connects a project decision to a requirement in this role.");
+  $("steps").innerHTML=moves.map(x=>"<li>"+x+"</li>").join("");
+}
+$("analyze").onclick=analyze;
+$("demo").onclick=()=>{ $("resume").value="Computer Science student with projects in Java, Spring Boot, React, JavaScript, SQL, Docker, Git and AWS. Built a document intelligence tool using Python, LangChain, RAG and REST APIs. Led a small web-development team and deployed full-stack applications."; $("job").value="We are seeking a Software Engineer with Java, Spring Boot, React, TypeScript, SQL, REST API, Docker, AWS, CI/CD and Agile experience. You will build scalable microservices, collaborate with product teams, and contribute to testing."; analyze(); };
+$("clear").onclick=()=>{ $("resume").value="";$("job").value="";$("score").innerHTML='—<span>/100</span>';$("meter").style.width="0";$("verdict").textContent="Add both texts to generate an assessment.";$("summary").textContent="We weigh skill coverage, role-language overlap, and evidence such as projects or experience. The score is a guide—not a hiring prediction.";renderChips("matches",[],"match","Your matched skills will appear here.");renderChips("missing",[],"missing","Missing or under-emphasized skills will appear here.");$("steps").innerHTML="<li>Include a resume and job description to receive tailored suggestions.</li>"};
+</script>
+</body>
+</html>

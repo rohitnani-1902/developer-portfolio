@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Portfolio review</title>
+<style>body{max-width:720px;margin:6vh auto;padding:20px;font:17px/1.5 system-ui;color:#15283b;background:#f3f6fa}textarea,select,button{display:block;box-sizing:border-box;width:100%;font:inherit;padding:12px;border:1px solid #acc;border-radius:10px;margin:12px 0}button{background:#17476a;color:white;cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style>
+<h1>Portfolio review</h1><form><label>Project<select id=p></select></label><label>Paste the result and supporting evidence<textarea rows=9 maxlength=12000 required id=e></textarea></label>
+<label><input type=checkbox required> Send this text to Gemini for two potentially billable calls. Only use data you have permission to share.</label><button>Review evidence</button></form><pre role=status></pre>
+<script>
+const names='sift matchwise vibelens signaldeck thesisframe rulecraft vectortest paperfolio riskcanvas relay research code ops'.split(' ');
+const picker=document.querySelector('select'),out=document.querySelector('pre'),btn=document.querySelector('button');
+names.forEach(n=>picker.add(new Option(n,n)));
+picker.value=names.includes(location.hash.slice(1))?location.hash.slice(1):names[0];
+document.forms[0].onsubmit=async event=>{
+ event.preventDefault();btn.disabled=true;out.textContent='Reviewing…';
+ try{const r=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:picker.value,evidence:document.querySelector('textarea').value,consent:true})});out.textContent=r.ok?await r.text():'Check your input, Gemini model and API credentials.'}catch{out.textContent='Local server unavailable.'}finally{btn.disabled=false;document.querySelector('input').checked=false}
+}
+</script>
