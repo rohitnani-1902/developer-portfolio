@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <title>Relay — Multi-Agent Research Desk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230e1933'/%3E%3Cpath d='M18 33h10l5-14 5 26 5-12h8' fill='none' stroke='%237de3d4' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root{--bg:#091021;--panel:#101a32;--panel-2:#121f3c;--line:#2a3d63;--ink:#f0f5ff;--muted:#9caeca;--blue:#85adff;--mint:#77e4c9;--amber:#ffce78;--rose:#ff99ae;--violet:#bd9dff}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 96% 0,#233c71,transparent 27%),var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,textarea,select{font:inherit}.app{max-width:1380px;margin:auto;padding:26px 22px 44px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:-.04em;font-size:19px}.mark{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;color:#0a1730;background:linear-gradient(135deg,var(--mint),var(--blue));font-weight:950}.subtle{font-size:12px;color:#b8c9ec;background:#152542;border:1px solid #365583;border-radius:99px;padding:5px 10px;font-weight:750;letter-spacing:.04em}
+    .intro{display:flex;justify-content:space-between;gap:24px;align-items:end;padding:44px 0 26px}.eyebrow{color:#a9c1ff;font-size:12px;font-weight:850;letter-spacing:.14em}.intro h1{margin:8px 0 7px;font-size:clamp(34px,5vw,58px);letter-spacing:-.07em;line-height:.98}.intro p{margin:0;max-width:670px;color:var(--muted);font-size:17px}.guardrail{max-width:295px;color:#c5d5ed;background:#11233f;border:1px solid #315788;border-radius:14px;padding:13px;font-size:13px}.guardrail b{color:var(--amber)}
+    .shell{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}.sidebar,.work,.brief{border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--panel-2),var(--panel))}.sidebar{padding:16px}.sidebar h2,.work h2,.brief h2{margin:0;font-size:15px;letter-spacing:-.02em}.sidebar-note{color:var(--muted);font-size:12px;margin:5px 0 15px}.agent{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 7px;border-top:1px solid #2a3c61}.agent:first-of-type{border-top:0}.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#1d3158;color:var(--agent);font-size:15px;font-weight:900}.agent b{display:block;font-size:13px}.agent span{display:block;color:var(--muted);font-size:11px}.status{margin-top:4px;color:#7892ba;font-size:11px;font-weight:750}.status.running{color:var(--amber)}.status.complete{color:var(--mint)}
+    .main{display:grid;gap:16px}.work{padding:20px}.work-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.work-top p{margin:3px 0 0;color:var(--muted);font-size:13px}.badge{color:#a8f0d2;border:1px solid #34775e;background:#0f3028;border-radius:99px;padding:4px 8px;font-size:11px;font-weight:850}.form-grid{display:grid;grid-template-columns:1fr 210px;gap:12px}.field label{display:block;margin:0 0 6px;color:#c7d4ef;font-size:12px;font-weight:800}textarea,select{width:100%;border:1px solid #344e7c;background:#091426;color:var(--ink);border-radius:11px;padding:12px;outline:none}textarea{min-height:112px;resize:vertical;line-height:1.55}textarea:focus,select:focus{border-color:#83aaff}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}.primary,.secondary{border-radius:10px;padding:10px 14px;font-weight:850;cursor:pointer}.primary{border:0;color:#0c1930;background:linear-gradient(135deg,var(--mint),#8bb5ff)}.primary:disabled{opacity:.55;cursor:wait}.secondary{border:1px solid #3b5789;background:#152440;color:#dce7ff}.helper{color:var(--muted);font-size:12px}
+    .lower{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.brief{padding:20px;min-height:338px}.brief-head{display:flex;justify-content:space-between;gap:10px;align-items:start}.brief-head p{margin:2px 0 0;color:#a8bcdf;font-size:12px;font-weight:800;letter-spacing:.1em}.brief h2{font-size:23px;letter-spacing:-.045em;margin-top:4px}.empty{display:grid;min-height:225px;place-content:center;color:var(--muted);text-align:center;font-size:14px}.empty span{display:block;margin:auto auto 10px;width:34px;height:34px;border-radius:50%;background:#1c2d4d;color:#9cbbf7;line-height:34px;font-weight:900}.result{display:none}.result.show{display:block}.summary{margin:11px 0 14px;color:#c3d0e7;font-size:14px}.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.insight{border:1px solid #2d456d;background:#0c172b;border-radius:12px;padding:12px}.insight h3{margin:0 0 7px;color:#a5bcf5;font-size:11px;letter-spacing:.1em}.insight p,.insight li{margin:0;color:#c2cee3;font-size:13px}.insight ul{margin:0;padding-left:17px}.copy{border:0;background:none;color:#aec7ff;padding:0;font-size:12px;font-weight:800;cursor:pointer}
+    .activity{border:1px solid var(--line);border-radius:18px;background:#0d172c;padding:20px}.activity h2{margin:0;font-size:15px}.activity p{margin:4px 0 16px;color:var(--muted);font-size:12px}.timeline{display:grid;gap:10px}.event{display:grid;grid-template-columns:10px 1fr;gap:9px;align-items:start}.dot{width:8px;height:8px;margin-top:6px;border-radius:50%;background:#445c85}.event b{display:block;font-size:13px}.event span{display:block;color:var(--muted);font-size:12px}.event.active .dot{background:var(--amber);box-shadow:0 0 0 4px #ffce7820}.event.done .dot{background:var(--mint)}.disclaimer{margin-top:16px;border-left:3px solid var(--amber);border-radius:0 9px 9px 0;background:#27221e;padding:11px 13px;color:#d7c8aa;font-size:12px}
+    @media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sidebar h2,.sidebar-note{grid-column:1/-1}.agent{border:1px solid #2a3c61;border-radius:11px;padding:10px}.intro{align-items:start}.guardrail{display:none}}@media(max-width:650px){.app{padding:20px 14px 35px}.intro{padding:33px 0 22px}.intro h1{font-size:39px}.form-grid,.lower,.insight-grid{grid-template-columns:1fr}.sidebar{display:block}.agent{border-top:1px solid #2a3c61;border-radius:0;padding:12px 7px}.topbar .subtle{display:none}.work{padding:16px}.brief,.activity{padding:16px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar"><div class="brand"><div class="mark">R</div>Relay</div><span class="subtle">MULTI-AGENT RESEARCH DESK</span></header>
+    <section class="intro"><div><div class="eyebrow">AGENT WORKFLOW PROTOTYPE</div><h1>Turn an open question into a sharper brief.</h1><p>Give Relay a task. Four specialist agents plan the work, map evidence, surface trade-offs, and challenge gaps before you act.</p></div><aside class="guardrail"><b>Transparent local demo.</b><br>Agent outputs are generated from your prompt with visible rules. No external search, model call, or data storage is used.</aside></section>
+    <section class="shell">
+      <aside class="sidebar"><h2>Agent team</h2><p class="sidebar-note">A focused handoff, not a black box.</p>
+        <div class="agent" data-agent="Planner" style="--agent:#85adff"><div class="avatar">P</div><div><b>Planner</b><span>Frames the decision</span><em class="status">Waiting</em></div></div>
+        <div class="agent" data-agent="Researcher" style="--agent:#77e4c9"><div class="avatar">R</div><div><b>Researcher</b><span>Maps evidence to gather</span><em class="status">Waiting</em></div></div>
+        <div class="agent" data-agent="Analyst" style="--agent:#bd9dff"><div class="avatar">A</div><div><b>Analyst</b><span>Compares trade-offs</span><em class="status">Waiting</em></div></div>
+        <div class="agent" data-agent="Reviewer" style="--agent:#ffce78"><div class="avatar">V</div><div><b>Reviewer</b><span>Tests assumptions</span><em class="status">Waiting</em></div></div>
+      </aside>
+      <div class="main">
+        <section class="work"><div class="work-top"><div><h2>Research task</h2><p>Describe the question or decision you want the agent team to examine.</p></div><span class="badge">LOCAL WORKFLOW</span></div>
+          <div class="form-grid"><div class="field"><label for="task">What should the team investigate?</label><textarea id="task" placeholder="Example: Should a customer-support team pilot an AI assistant this quarter? What evidence would justify the decision?"></textarea></div><div class="field"><label for="lens">Decision lens</label><select id="lens"><option value="Product decision">Product decision</option><option value="Technical plan">Technical plan</option><option value="Research brief">Research brief</option><option value="Operational improvement">Operational improvement</option></select></div></div>
+          <div class="actions"><button class="primary" id="run">Run agent workflow →</button><button class="secondary" id="sample">Load example</button><span class="helper" id="helper">Ready for a task.</span></div>
+        </section>
+        <section class="lower">
+          <article class="brief"><div class="brief-head"><div><p>RESEARCH BRIEF</p><h2 id="brief-title">Awaiting a question</h2></div><button class="copy" id="copy" hidden>Copy brief</button></div>
+            <div class="empty" id="empty"><span>⌁</span>Run the workflow to see the team’s shared brief.</div>
+            <div class="result" id="result"><p class="summary" id="summary"></p><div class="insight-grid"><section class="insight"><h3>DECISION FRAME</h3><p id="frame"></p></section><section class="insight"><h3>EVIDENCE TO COLLECT</h3><ul id="evidence"></ul></section><section class="insight"><h3>TRADE-OFFS</h3><ul id="tradeoffs"></ul></section><section class="insight"><h3>REVIEW CHECKS</h3><ul id="checks"></ul></section></div></div>
+          </article>
+          <aside class="activity"><h2>Workflow activity</h2><p>The shared handoff is visible at every step.</p><div class="timeline" id="timeline"><div class="event"><div class="dot"></div><div><b>Relay is ready</b><span>Enter a task to start the specialist handoff.</span></div></div></div><div class="disclaimer">Use this to structure honest research. Validate important claims with real sources and the people affected by the decision.</div></aside>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const agents = [
+      ["Planner", "Clarifying the question and success criteria."],
+      ["Researcher", "Mapping the evidence needed before a conclusion."],
+      ["Analyst", "Comparing practical trade-offs and constraints."],
+      ["Reviewer", "Challenging assumptions and missing evidence."]
+    ];
+    let finalBrief = "";
+    function escapeHtml(value) { return value.replace(/[&<>"']/g, (character) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[character])); }
+    function topicFrom(text) { const words = text.trim().replace(/\s+/g, " ").split(" "); return words.slice(0, 11).join(" ") + (words.length > 11 ? "…" : ""); }
+    function has(text, terms) { return terms.some((term) => text.toLowerCase().includes(term)); }
+    function updateAgent(name, mode) { const card = document.querySelector('[data-agent="' + name + '"]'); const status = card.querySelector(".status"); status.className = "status " + mode; status.textContent = mode === "running" ? "Working…" : mode === "complete" ? "Handoff complete" : "Waiting"; }
+    function timeline(items) { $("timeline").innerHTML = items.map((item) => '<div class="event ' + item.mode + '"><div class="dot"></div><div><b>' + item.name + '</b><span>' + item.detail + '</span></div></div>').join(""); }
+    function list(id, items) { $(id).innerHTML = items.map((item) => "<li>" + escapeHtml(item) + "</li>").join(""); }
+    function createBrief(task, lens) {
+      const subject = topicFrom(task);
+      const security = has(task, ["security","privacy","risk","compliance"]);
+      const cost = has(task, ["cost","budget","price","spend"]);
+      const speed = has(task, ["speed","time","fast","quarter","deadline"]);
+      const evidence = [
+        "Define the baseline: current outcome, pain point, and who is affected.",
+        "Collect two or more concrete examples that support or challenge the proposed change.",
+        "Set a measurable success signal before making the decision."
+      ];
+      if (security) evidence[1] = "Document privacy, access, and compliance constraints with an accountable owner.";
+      if (cost) evidence.push("Estimate one-time and recurring costs alongside the expected value.");
+      const tradeoffs = [
+        "Speed of action versus confidence in the available evidence.",
+        "A narrow pilot versus a broader rollout with more coordination."
+      ];
+      if (security) tradeoffs.push("Convenience for users versus the safeguards required for sensitive information.");
+      if (speed) tradeoffs.push("Near-term delivery pressure versus enough time to observe a reliable outcome.");
+      const checks = [
+        "Which assumption, if false, would reverse the recommendation?",
+        "Whose perspective is missing from the evidence map?",
+        "What is the smallest reversible next step?"
+      ];
+      const summary = "For this " + lens.toLowerCase() + ", Relay recommends treating “" + subject + "” as a testable decision rather than a yes/no opinion. Start with a narrow scope, collect evidence, and review it against a pre-agreed success signal.";
+      return { subject, summary, frame: "Decision question: What outcome should improve, for whom, and by when? The Planner should define one success measure and one condition that would stop the work.", evidence, tradeoffs, checks };
+    }
+    function renderBrief(brief) {
+      $("brief-title").textContent = brief.subject;
+      $("summary").textContent = brief.summary;
+      $("frame").textContent = brief.frame;
+      list("evidence", brief.evidence); list("tradeoffs", brief.tradeoffs); list("checks", brief.checks);
+      $("empty").style.display = "none"; $("result").classList.add("show"); $("copy").hidden = false;
+      finalBrief = "RELAY RESEARCH BRIEF\n\n" + brief.subject + "\n\n" + brief.summary + "\n\nDecision frame: " + brief.frame + "\n\nEvidence to collect:\n- " + brief.evidence.join("\n- ") + "\n\nTrade-offs:\n- " + brief.tradeoffs.join("\n- ") + "\n\nReview checks:\n- " + brief.checks.join("\n- ");
+    }
+    function resetAgents() { agents.forEach((agent) => updateAgent(agent[0], "")); }
+    function run() {
+      const task = $("task").value.trim(); const lens = $("lens").value;
+      if (!task) { $("helper").textContent = "Add a research question first."; $("task").focus(); return; }
+      const runButton = $("run"); runButton.disabled = true; resetAgents(); $("helper").textContent = "Coordinating the team…";
+      const events = []; timeline([{ name:"Relay received the task", detail:"Preparing a shared research handoff.", mode:"active" }]);
+      agents.forEach((agent, index) => {
+        setTimeout(() => {
+          if (index > 0) updateAgent(agents[index - 1][0], "complete");
+          updateAgent(agent[0], "running");
+          events.push({ name:agent[0], detail:agent[1], mode:"active" });
+          timeline([{ name:"Relay received the task", detail:"Shared context is available to the team.", mode:"done" }].concat(events));
+          if (index === agents.length - 1) {
+            setTimeout(() => {
+              updateAgent(agent[0], "complete");
+              events[events.length - 1].mode = "done";
+              timeline([{ name:"Relay received the task", detail:"Shared context is available to the team.", mode:"done" }].concat(events).concat([{ name:"Synthesis complete", detail:"The shared brief is ready for human review.", mode:"done" }]));
+              renderBrief(createBrief(task, lens)); $("helper").textContent = "Brief ready — review the evidence before acting."; runButton.disabled = false;
+            }, 680);
+          }
+        }, index * 680);
+      });
+    }
+    $("run").addEventListener("click", run);
+    $("sample").addEventListener("click", () => { $("task").value = "Should a customer-support team pilot an AI assistant this quarter? What evidence would justify the decision?"; $("lens").value = "Operational improvement"; $("helper").textContent = "Example loaded. Run the workflow when ready."; });
+    $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(finalBrief); $("copy").textContent = "Copied"; setTimeout(() => { $("copy").textContent = "Copy brief"; }, 1200); } catch { $("copy").textContent = "Select text to copy"; } });
+  </script>
+</body>
+</html>
+
