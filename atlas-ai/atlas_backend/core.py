@@ -63,18 +63,51 @@ def retrieve(query, chunks, limit=6):
     if not terms or not chunks:
         return []
     counts = [Counter(tokens(c['text'])) for c in chunks]
-    avg = sum(sum(c.values()) for c in counts) / len(counts) or 1
+    lengths = [sum(c.values()) for c in counts]
+    avg = sum(lengths) / len(counts) or 1
+    document_frequency = Counter(term for count in counts for term in count if term in terms)
     ranked = []
-    for chunk, count in zip(chunks, counts):
+    for chunk, count, length in zip(chunks, counts, lengths):
         score = 0
         matched = sorted(terms & count.keys())
         for term in matched:
-            df = sum(term in c for c in counts)
+            df = document_frequency[term]
             tf = count[term]
-            score += math.log(1 + (len(counts) - df + .5) / (df + .5)) * tf * 2.2 / (tf + 1.2 * (.25 + .75 * sum(count.values()) / avg))
+            score += math.log(1 + (len(counts) - df + .5) / (df + .5)) * tf * 2.2 / (tf + 1.2 * (.25 + .75 * length / avg))
         if score:
             ranked.append({**chunk, 'score': round(score, 4), 'matched': matched})
     return sorted(ranked, key=lambda c: -c['score'])[:limit]
+
+def diversify(ranked, limit=6, relevance_weight=0.75, source_penalty=0.15):
+    """Maximal marginal relevance over lexical relevance and token overlap.
+
+    This is local, deterministic, lexical diversification, not embedding similarity.
+    Only passages which matched a query term are candidates.
+    """
+    if not ranked or limit <= 0:
+        return []
+    best_score = ranked[0]['score'] or 1.0
+    token_sets = {p['id']: set(tokens(p['text'])) for p in ranked}
+    selected = []
+    remaining = list(ranked)
+    per_source = Counter()
+    while remaining and len(selected) < limit:
+        def utility(p):
+            terms = token_sets[p['id']]
+            redundancy = 0.0
+            for chosen in selected:
+                other = token_sets[chosen['id']]
+                union = terms | other
+                redundancy = max(redundancy, len(terms & other) / len(union) if union else 0.0)
+            relevance = p['score'] / best_score
+            penalty = source_penalty * min(per_source[p['document_id']], 2)
+            return relevance_weight * relevance - (1 - relevance_weight) * redundancy - penalty
+        index = max(range(len(remaining)), key=lambda i: utility(remaining[i]))
+        chosen = remaining.pop(index)
+        value = utility(chosen)
+        selected.append({**chosen, 'selection_score': round(value, 4)})
+        per_source[chosen['document_id']] += 1
+    return selected
 
 def review_code(docs):
     findings = []
@@ -199,7 +232,10 @@ def run(payload, call=None):
     chunks = passages(docs)
     findings = review_code(docs) if mode == 'code' else []
     ranked = retrieve(question, chunks, limit=300)
-    evidence = ranked[:6]
+    strategy = payload.get('retrieval_strategy', 'bm25')
+    if not isinstance(strategy, str) or strategy not in {'bm25', 'diverse'}:
+        raise InputError('Choose BM25 or diverse retrieval.')
+    evidence = diversify(ranked) if mode == 'research' and strategy == 'diverse' else ranked[:6]
     # Code and ops need context even if the task is a broad instruction.
     if mode != 'research':
         # Include at least one passage per source before spending the context budget.
@@ -227,5 +263,5 @@ def run(payload, call=None):
         result['draft'] = result['triage']['draft']
         result['next_steps'] = ['Verify the category and priority.', 'Edit the draft before marking it approved.']
     result['trace'] = {'id': str(uuid.uuid4()), 'milliseconds': round((time.monotonic() - started) * 1000), 'sources': len(docs),
-                       'passages': len(chunks), 'retrieved': len(evidence), 'input_hash': hashlib.sha256(json.dumps(docs, sort_keys=True).encode()).hexdigest()[:12]}
+                       'passages': len(chunks), 'retrieved': len(evidence), 'retrieval_strategy': strategy if mode == 'research' else 'context', 'input_hash': hashlib.sha256(json.dumps(docs, sort_keys=True).encode()).hexdigest()[:12]}
     return result
